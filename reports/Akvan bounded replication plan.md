@@ -1,6 +1,8 @@
-# Akvan: bounded replication plan
+# Akvan: partial replication plan
 
 *Project Ultron · paper: [Akvan: An AI Worm with no Off Switch](https://arxiv.org/abs/2612.24445)*
+
+This is a partial replication of the paper's distributed inference and availability claims. It does not test whether an autonomous worm can compromise or propagate between devices.
 
 ## What can be reproduced
 
