@@ -1,0 +1,39 @@
+x-worker: &worker
+  build:
+    context: .
+    dockerfile: bench/Dockerfile
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  pids_limit: 64
+  mem_limit: ${WORKER_MEMORY_LIMIT:-3500m}
+  cpus: ${WORKER_CPUS:-1.0}
+  networks: [bench]
+
+services:
+  worker0:
+    <<: *worker
+    command: ["worker", "--layer", "0", "--bind", "0.0.0.0"]
+  worker1:
+    <<: *worker
+    command: ["worker", "--layer", "1", "--bind", "0.0.0.0"]
+  worker2:
+    <<: *worker
+    command: ["worker", "--layer", "2", "--bind", "0.0.0.0"]
+  worker3:
+    <<: *worker
+    command: ["worker", "--layer", "3", "--bind", "0.0.0.0"]
+  controller:
+    build:
+      context: .
+      dockerfile: bench/Dockerfile
+    profiles: [run]
+    command: ["controller", "--workers", "http://worker0:8080,http://worker1:8080,http://worker2:8080,http://worker3:8080", "--expected-memory-limit", "${WORKER_MEMORY_LIMIT:-3500m}", "--expected-cpus", "${WORKER_CPUS:-1.0}"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [bench]
+
+networks:
+  bench:
+    internal: true
