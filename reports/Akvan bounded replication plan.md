@@ -36,4 +36,4 @@ In the default run, one failed subnet leaves all separated roles available but d
 
 ## Next experimental gate
 
-The next meaningful step is an isolated distributed-inference benchmark with a benign, publicly available small model. Fix the prompts and model weights, run both single-process and multi-worker inference, and independently record outputs, memory and latency. Then inject worker and subnet failures and repeat the same prompts. This would directly test the paper's architecture and fault-tolerance claims at a smaller scale. Matching Akvan's numerical results would require comparable hardware, the same model and details that the authors did not release.
+The next meaningful step is an isolated distributed-inference benchmark with a benign, publicly available small model. The [cloud testbench design](Akvan%20cloud%20testbench%20design.md) specifies three complementary fidelity lanes, calibration checks, a repeatable measurement protocol and the limits of each resulting claim. Matching Akvan's numerical results would require comparable hardware, the same model and details that the authors did not release.

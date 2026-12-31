@@ -3,6 +3,7 @@
 Research reports:
 
 - [Akvan partial replication plan](reports/Akvan%20bounded%20replication%20plan.md)
+- [Akvan cloud testbench design](reports/Akvan%20cloud%20testbench%20design.md)
 - [Deceptive agents that betray their users](reports/Deceptive%20agents%20that%20betray%20users.md)
 - [Cybersecurity AI products deception risk](reports/Cybersecurity%20AI%20products%20deception%20risk.md)
 - [Obfuscated reward hacking prior work](reports/Obfuscated%20reward%20hacking%20prior%20work.md)
