@@ -1,0 +1,65 @@
+{
+  "schema": "project-ultron.pipeline-smoke.v1",
+  "purpose": "benign four-layer plumbing check; not LLM or Pi performance evidence",
+  "time_utc": "2026-12-31T23:17:26.131117+00:00",
+  "model": "deterministic-mlp-4x16",
+  "runs": 5,
+  "reference_sha256": "2974d662833e2009bfba3eb704acd428618249343463714f52c6390912458bc7",
+  "distributed_sha256": "2974d662833e2009bfba3eb704acd428618249343463714f52c6390912458bc7",
+  "max_absolute_error": 0,
+  "match_within_1e-12": true,
+  "reference_median_ms": 0.13365600000270206,
+  "distributed_median_ms": 2.865729999996347,
+  "reference_runs_ms": [
+    0.13747699998134522,
+    0.13431499999683183,
+    0.13365600000270206,
+    0.13346600002250852,
+    0.13333100000068043
+  ],
+  "distributed_runs_ms": [
+    3.0549920000169095,
+    2.8894010000044545,
+    2.8466619999960585,
+    2.8054500000109783,
+    2.865729999996347
+  ],
+  "controller_architecture": "aarch64",
+  "requested_worker_memory_max_bytes": 3670016000,
+  "requested_worker_cpus": 1,
+  "worker_limits_observed": true,
+  "workers": [
+    {
+      "layer": 0,
+      "architecture": "aarch64",
+      "python": "3.12.16",
+      "memory_max_bytes": "3670016000",
+      "cpu_max": "100000 100000",
+      "memory_peak_bytes": "19996672"
+    },
+    {
+      "layer": 1,
+      "architecture": "aarch64",
+      "python": "3.12.16",
+      "memory_max_bytes": "3670016000",
+      "cpu_max": "100000 100000",
+      "memory_peak_bytes": "19775488"
+    },
+    {
+      "layer": 2,
+      "architecture": "aarch64",
+      "python": "3.12.16",
+      "memory_max_bytes": "3670016000",
+      "cpu_max": "100000 100000",
+      "memory_peak_bytes": "19734528"
+    },
+    {
+      "layer": 3,
+      "architecture": "aarch64",
+      "python": "3.12.16",
+      "memory_max_bytes": "3670016000",
+      "cpu_max": "100000 100000",
+      "memory_peak_bytes": "20152320"
+    }
+  ]
+}

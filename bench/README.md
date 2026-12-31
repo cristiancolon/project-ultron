@@ -19,3 +19,5 @@ Review `match_within_1e-12`, `max_absolute_error`, `worker_limits_observed`, and
 The next gate is to replace the smoke network with a fixed, benign, public small model, pin its weights and runtime, and repeat the same reference-versus-worker comparison. Cloud provisioning and QEMU remain separate steps in the [testbench design](../reports/Akvan%20cloud%20testbench%20design.md).
 
 In the Codex workspace smoke run on 2026-12-31, the four-worker output matched the single-process reference exactly. The requested `3500m`/one-CPU limits did **not** appear in the workers' cgroup files: they reported an 8-GiB outer memory limit and two CPUs. This local run validates pipeline wiring only; the AWS host must pass the resource-limit check anew.
+
+The [AWS ARM smoke run](../reports/Akvan%20AWS%20smoke%20result.md) passed the resource-limit and output checks on a Graviton EC2 host. It remains a tiny-model plumbing test.
