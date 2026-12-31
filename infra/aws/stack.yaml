@@ -1,5 +1,17 @@
 AWSTemplateFormatVersion: "2010-09-09"
-Description: Private ARM host for Project Ultron's benign inference testbench
+Description: ARM host for a benign inference pilot - no inbound access and automatic stop
+
+Metadata:
+  AWSToolsMetrics:
+    AWSAgentToolkit: aws-cloudformation@3
+  com.aws.cloudformation.Context:
+    arch: One disposable ARM host in an existing public subnet
+    must:
+      - Security group has no inbound rules
+      - Instance uses an encrypted root volume and IMDSv2
+      - Instance stops automatically after two hours
+    ref:
+      - infra/aws/README.md
 
 Parameters:
   VpcId:
@@ -7,17 +19,17 @@ Parameters:
     Description: Existing VPC containing the benchmark subnet
   SubnetId:
     Type: AWS::EC2::Subnet::Id
-    Description: Existing private subnet with outbound access for package and image downloads
+    Description: Existing public subnet with an internet-gateway route for setup downloads
   InstanceType:
     Type: String
-    Default: m7g.4xlarge
-    AllowedValues: [m7g.4xlarge, m7g.8xlarge]
+    Default: m7g.2xlarge
+    AllowedValues: [m7g.2xlarge, m7g.4xlarge]
   LatestAmiId:
     Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>
     Default: /aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-arm64
   RootVolumeGiB:
     Type: Number
-    Default: 100
+    Default: 50
     MinValue: 30
     MaxValue: 500
 
@@ -62,11 +74,13 @@ Resources:
       MetadataOptions:
         HttpTokens: required
         HttpEndpoint: enabled
+        HttpPutResponseHopLimit: 1
+      InstanceInitiatedShutdownBehavior: stop
       NetworkInterfaces:
         - DeviceIndex: "0"
           SubnetId: !Ref SubnetId
           GroupSet: [!Ref BenchSecurityGroup]
-          AssociatePublicIpAddress: false
+          AssociatePublicIpAddress: true
       BlockDeviceMappings:
         - DeviceName: /dev/xvda
           Ebs:
@@ -78,6 +92,7 @@ Resources:
         Fn::Base64: |
           #!/bin/bash
           set -euo pipefail
+          systemd-run --unit=project-ultron-autostop --on-active=2h /usr/bin/systemctl poweroff
           dnf install -y docker git
           systemctl enable --now docker
       Tags:

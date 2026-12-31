@@ -1,17 +1,17 @@
 # AWS setup: first ARM container bench
 
-This is a reviewable CloudFormation starting point for the [benign inference smoke test](../../bench/README.md). **No AWS resources have been created by this repository change.** The stack creates one Amazon Linux 2023 ARM64 EC2 host, a 100-GiB encrypted gp3 root volume, an instance role for Systems Manager, and a security group with no inbound rules. It does not create a VPC, NAT gateway, or other network infrastructure.
+This is a reviewable CloudFormation starting point for the [benign inference smoke test](../../bench/README.md). The stack creates one Amazon Linux 2023 ARM64 EC2 host, a 50-GiB encrypted gp3 root volume, an instance role for Systems Manager, and a security group with no inbound rules. It uses an existing public subnet and assigns a public IP for outbound package and image downloads. It does not create a VPC, NAT gateway, or other network infrastructure. The instance is scheduled to stop itself after two hours; the EBS volume continues to incur charges until the stack is deleted.
 
 ## Prerequisites
 
-- AWS account access to CloudFormation, EC2, IAM and Systems Manager; a region with `m7g.4xlarge` capacity. The example region is `us-east-1`.
-- An existing VPC and **private subnet** with outbound access to Amazon Linux packages, Docker Hub, GitHub and Systems Manager, through NAT or suitable endpoints. The instance has no public IP and no inbound SSH rule.
+- AWS account access to CloudFormation, EC2, IAM and Systems Manager; a region with `m7g.2xlarge` capacity. The example region is `us-east-1`.
+- An existing VPC and **public subnet** with an internet-gateway route. The instance has a public IP for outbound setup traffic but no inbound security-group rules or SSH access.
 - Docker Compose plugin on the host. The stack installs Docker Engine but leaves the Compose plugin as an explicit setup check; use [Docker's official Linux installation instructions](https://docs.docker.com/compose/install/linux/) if it is absent.
 - A way to provide this repository to the host without embedding credentials in the template. If it is private, transfer a reviewed source archive through an approved channel instead of putting a token in user data.
 
 ## Review, then deploy
 
-Replace the placeholder IDs with the VPC and subnet chosen for the benchmark. Creating the stack begins EC2 and EBS charges.
+Replace the placeholder IDs with the VPC and subnet chosen for the benchmark. Creating the stack begins EC2 and EBS charges. The default host is an `m7g.2xlarge` (8 vCPUs, 32 GiB); it is a four-worker pilot, not the paper's full fleet.
 
 ```sh
 aws cloudformation deploy \
