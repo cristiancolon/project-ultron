@@ -2,6 +2,7 @@
 set -euo pipefail
 
 cd "$(dirname "$0")/../.."
+download_dir=$(mktemp -d)
 
 cleanup() {
   docker compose down >/dev/null 2>&1 || true
@@ -19,17 +20,21 @@ for _ in $(seq 1 24); do
 done
 docker version >/dev/null
 
-if ! docker compose version >/dev/null 2>&1; then
-  compose_version=v2.40.3
-  asset=docker-compose-linux-aarch64
-  download_dir=$(mktemp -d)
-  curl -fsSL --retry 3 "https://github.com/docker/compose/releases/download/${compose_version}/${asset}" -o "${download_dir}/${asset}"
-  curl -fsSL --retry 3 "https://github.com/docker/compose/releases/download/${compose_version}/${asset}.sha256" -o "${download_dir}/${asset}.sha256"
-  (cd "$download_dir" && sha256sum -c "${asset}.sha256")
-  install -D -m 0755 "${download_dir}/${asset}" /usr/local/lib/docker/cli-plugins/docker-compose
-fi
+compose_version=v2.40.3
+asset=docker-compose-linux-aarch64
+curl -fsSL --retry 3 "https://github.com/docker/compose/releases/download/${compose_version}/${asset}" -o "${download_dir}/${asset}"
+curl -fsSL --retry 3 "https://github.com/docker/compose/releases/download/${compose_version}/${asset}.sha256" -o "${download_dir}/${asset}.sha256"
+(cd "$download_dir" && sha256sum -c "${asset}.sha256")
+install -D -m 0755 "${download_dir}/${asset}" /usr/local/lib/docker/cli-plugins/docker-compose
+
+buildx_version=v0.30.1
+asset="buildx-${buildx_version}.linux-arm64"
+curl -fsSL --retry 3 "https://github.com/docker/buildx/releases/download/${buildx_version}/${asset}" -o "${download_dir}/${asset}"
+printf '%s  %s\n' '31d012d52d6df68aef4b55db62330967b562811f0de30cdfaa4505f314797c76' "${download_dir}/${asset}" | sha256sum -c -
+install -D -m 0755 "${download_dir}/${asset}" /usr/local/lib/docker/cli-plugins/docker-buildx
 
 docker compose version
+docker buildx version
 docker compose up -d --build
 docker compose build controller
 mkdir -p bench/results

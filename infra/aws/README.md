@@ -22,7 +22,7 @@ aws cloudformation deploy \
   --parameter-overrides VpcId=vpc-REPLACE SubnetId=subnet-REPLACE
 ```
 
-Read the `InstanceId` stack output and connect with Systems Manager Session Manager. Put the reviewed repository on the host, then run `bash infra/aws/run-smoke.sh`. The script installs a checksum-verified, pinned Compose plugin if absent, runs the four-worker smoke test, prints its summary and saves the JSON result under `bench/results/`. **Require `worker_limits_observed: true` before interpreting memory or CPU measurements.** The local Codex workspace did not pass this resource-limit check, despite passing the output comparison.
+Read the `InstanceId` stack output and connect with Systems Manager Session Manager. Put the reviewed repository on the host, then run `bash infra/aws/run-smoke.sh`. The script installs pinned, checksum-verified Compose and Buildx plugins, runs the four-worker smoke test, prints its summary and saves the JSON result under `bench/results/`. **Require `worker_limits_observed: true` before interpreting memory or CPU measurements.** The local Codex workspace did not pass this resource-limit check, despite passing the output comparison.
 
 This first stack has one EC2 failure domain. Worker-container failures can be studied here; independent VM failures require a later multi-instance stack. It does not include the paper's model, QEMU, network impairments or a full benchmark campaign.
 
