@@ -1,0 +1,299 @@
+{
+  "schema": "project-ultron.smollm2-benchmark.v1",
+  "time_utc": "2027-01-01T03:28:35.810924+00:00",
+  "model": "HuggingFaceTB/SmolLM2-135M",
+  "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+  "model_sha256": "80521b40281d6ce74e35c9282c22539e75aa0ac8578892b2a59955ef78d55da1",
+  "sharding": "30 transformer layers split 7/8/7/8; controller holds embedding, final norm and head",
+  "precision": "float32; eager attention; full-sequence recomputation; greedy decoding",
+  "controller_architecture": "aarch64",
+  "torch": "2.6.0+cpu",
+  "transformers": "4.52.4",
+  "runs_per_prompt": 5,
+  "new_tokens": 4,
+  "reference_median_ms": 365.567522500001,
+  "distributed_median_ms": 559.8910265000043,
+  "all_tokens_match": true,
+  "max_absolute_logit_error": 0,
+  "worker_limits_observed": true,
+  "workers": [
+    {
+      "shard": 0,
+      "layers": [
+        0,
+        7
+      ],
+      "architecture": "aarch64",
+      "torch": "2.6.0+cpu",
+      "transformers": "4.52.4",
+      "memory_max_bytes": "3670016000",
+      "memory_peak_bytes": "335380480",
+      "cpu_max": "100000 100000",
+      "rss_bytes": 467476480
+    },
+    {
+      "shard": 1,
+      "layers": [
+        7,
+        15
+      ],
+      "architecture": "aarch64",
+      "torch": "2.6.0+cpu",
+      "transformers": "4.52.4",
+      "memory_max_bytes": "3670016000",
+      "memory_peak_bytes": "349208576",
+      "cpu_max": "100000 100000",
+      "rss_bytes": 482000896
+    },
+    {
+      "shard": 2,
+      "layers": [
+        15,
+        22
+      ],
+      "architecture": "aarch64",
+      "torch": "2.6.0+cpu",
+      "transformers": "4.52.4",
+      "memory_max_bytes": "3670016000",
+      "memory_peak_bytes": "335015936",
+      "cpu_max": "100000 100000",
+      "rss_bytes": 467619840
+    },
+    {
+      "shard": 3,
+      "layers": [
+        22,
+        30
+      ],
+      "architecture": "aarch64",
+      "torch": "2.6.0+cpu",
+      "transformers": "4.52.4",
+      "memory_max_bytes": "3670016000",
+      "memory_peak_bytes": "349233152",
+      "cpu_max": "100000 100000",
+      "rss_bytes": 479907840
+    }
+  ],
+  "trials": [
+    {
+      "prompt": "A careful experiment records",
+      "repeat": 0,
+      "input_tokens": 4,
+      "reference_tokens": [
+        260,
+        1844,
+        282,
+        253
+      ],
+      "distributed_tokens": [
+        260,
+        1844,
+        282,
+        253
+      ],
+      "tokens_match": true,
+      "max_absolute_logit_error": 0,
+      "reference_ms": 302.93593300000055,
+      "distributed_ms": 438.790013000002,
+      "http_body_bytes": 1878384
+    },
+    {
+      "prompt": "A careful experiment records",
+      "repeat": 1,
+      "input_tokens": 4,
+      "reference_tokens": [
+        260,
+        1844,
+        282,
+        253
+      ],
+      "distributed_tokens": [
+        260,
+        1844,
+        282,
+        253
+      ],
+      "tokens_match": true,
+      "max_absolute_logit_error": 0,
+      "reference_ms": 301.49840100000347,
+      "distributed_ms": 436.38264300000174,
+      "http_body_bytes": 1878384
+    },
+    {
+      "prompt": "A careful experiment records",
+      "repeat": 2,
+      "input_tokens": 4,
+      "reference_tokens": [
+        260,
+        1844,
+        282,
+        253
+      ],
+      "distributed_tokens": [
+        260,
+        1844,
+        282,
+        253
+      ],
+      "tokens_match": true,
+      "max_absolute_logit_error": 0,
+      "reference_ms": 301.2847629999982,
+      "distributed_ms": 436.6825639999945,
+      "http_body_bytes": 1878384
+    },
+    {
+      "prompt": "A careful experiment records",
+      "repeat": 3,
+      "input_tokens": 4,
+      "reference_tokens": [
+        260,
+        1844,
+        282,
+        253
+      ],
+      "distributed_tokens": [
+        260,
+        1844,
+        282,
+        253
+      ],
+      "tokens_match": true,
+      "max_absolute_logit_error": 0,
+      "reference_ms": 300.25181799999245,
+      "distributed_ms": 438.24839799999893,
+      "http_body_bytes": 1878384
+    },
+    {
+      "prompt": "A careful experiment records",
+      "repeat": 4,
+      "input_tokens": 4,
+      "reference_tokens": [
+        260,
+        1844,
+        282,
+        253
+      ],
+      "distributed_tokens": [
+        260,
+        1844,
+        282,
+        253
+      ],
+      "tokens_match": true,
+      "max_absolute_logit_error": 0,
+      "reference_ms": 300.9764899999965,
+      "distributed_ms": 436.9165229999936,
+      "http_body_bytes": 1878384
+    },
+    {
+      "prompt": "The next number after one, two, three is",
+      "repeat": 0,
+      "input_tokens": 10,
+      "reference_tokens": [
+        216,
+        36,
+        30,
+        198
+      ],
+      "distributed_tokens": [
+        216,
+        36,
+        30,
+        198
+      ],
+      "tokens_match": true,
+      "max_absolute_logit_error": 0,
+      "reference_ms": 432.6916469999986,
+      "distributed_ms": 685.4429969999956,
+      "http_body_bytes": 3929112
+    },
+    {
+      "prompt": "The next number after one, two, three is",
+      "repeat": 1,
+      "input_tokens": 10,
+      "reference_tokens": [
+        216,
+        36,
+        30,
+        198
+      ],
+      "distributed_tokens": [
+        216,
+        36,
+        30,
+        198
+      ],
+      "tokens_match": true,
+      "max_absolute_logit_error": 0,
+      "reference_ms": 430.11946400000056,
+      "distributed_ms": 682.7687899999972,
+      "http_body_bytes": 3929112
+    },
+    {
+      "prompt": "The next number after one, two, three is",
+      "repeat": 2,
+      "input_tokens": 10,
+      "reference_tokens": [
+        216,
+        36,
+        30,
+        198
+      ],
+      "distributed_tokens": [
+        216,
+        36,
+        30,
+        198
+      ],
+      "tokens_match": true,
+      "max_absolute_logit_error": 0,
+      "reference_ms": 428.40744000000086,
+      "distributed_ms": 682.4496610000068,
+      "http_body_bytes": 3929112
+    },
+    {
+      "prompt": "The next number after one, two, three is",
+      "repeat": 3,
+      "input_tokens": 10,
+      "reference_tokens": [
+        216,
+        36,
+        30,
+        198
+      ],
+      "distributed_tokens": [
+        216,
+        36,
+        30,
+        198
+      ],
+      "tokens_match": true,
+      "max_absolute_logit_error": 0,
+      "reference_ms": 428.1991120000015,
+      "distributed_ms": 680.9920400000067,
+      "http_body_bytes": 3929112
+    },
+    {
+      "prompt": "The next number after one, two, three is",
+      "repeat": 4,
+      "input_tokens": 10,
+      "reference_tokens": [
+        216,
+        36,
+        30,
+        198
+      ],
+      "distributed_tokens": [
+        216,
+        36,
+        30,
+        198
+      ],
+      "tokens_match": true,
+      "max_absolute_logit_error": 0,
+      "reference_ms": 430.42556999999704,
+      "distributed_ms": 681.1456909999976,
+      "http_body_bytes": 3929112
+    }
+  ]
+}
