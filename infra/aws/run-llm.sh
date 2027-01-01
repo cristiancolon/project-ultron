@@ -32,9 +32,12 @@ printf '%s  %s\n' '31d012d52d6df68aef4b55db62330967b562811f0de30cdfaa4505f314797
 install -D -m 0755 "${download_dir}/${asset}" /usr/local/lib/docker/cli-plugins/docker-buildx
 
 python3 bench/fetch-model.py
-docker compose -f compose.llm.yaml build worker0
-docker compose -f compose.llm.yaml up -d --no-build worker0 worker1 worker2 worker3
 mkdir -p bench/results
+if ! docker compose -f compose.llm.yaml build worker0 > bench/results/aws-llm-build.log 2>&1; then
+  tail -80 bench/results/aws-llm-build.log
+  exit 1
+fi
+docker compose -f compose.llm.yaml up -d --no-build worker0 worker1 worker2 worker3
 docker compose -f compose.llm.yaml run --rm --no-deps controller > bench/results/aws-llm.json
 
 python3 - <<'PY'
