@@ -1,0 +1,38 @@
+x-worker: &worker
+  image: project-ultron-llm:local
+  build:
+    context: .
+    dockerfile: bench/llm.Dockerfile
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  pids_limit: 128
+  mem_limit: ${WORKER_MEMORY_LIMIT:-3500m}
+  cpus: ${WORKER_CPUS:-1.0}
+  volumes:
+    - ./bench/model-cache:/model:ro
+  networks: [llm]
+
+services:
+  worker0:
+    <<: *worker
+    command: ["worker", "--shard", "0", "--bind", "0.0.0.0"]
+  worker1:
+    <<: *worker
+    command: ["worker", "--shard", "1", "--bind", "0.0.0.0"]
+  worker2:
+    <<: *worker
+    command: ["worker", "--shard", "2", "--bind", "0.0.0.0"]
+  worker3:
+    <<: *worker
+    command: ["worker", "--shard", "3", "--bind", "0.0.0.0"]
+  controller:
+    <<: *worker
+    profiles: [run]
+    mem_limit: 4g
+    cpus: 4.0
+    command: ["controller", "--runs", "5"]
+
+networks:
+  llm:
+    internal: true

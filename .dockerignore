@@ -2,3 +2,5 @@
 !bench/
 !bench/smoke.py
 !bench/Dockerfile
+!bench/llm.py
+!bench/llm.Dockerfile
