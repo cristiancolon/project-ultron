@@ -1,0 +1,128 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Disposable ARM host for benign full-size model inference - isolated access, encrypted storage, automatic stop
+
+Metadata:
+  AWSToolsMetrics:
+    AWSAgentToolkit: aws-cloudformation@3
+  com.aws.cloudformation.Context:
+    arch: One ARM host for sequential full-model reference and distributed inference; optional QEMU checks
+    must:
+      - No inbound security-group rules or instance credentials in user data
+      - Encrypted root volume and required IMDSv2
+      - Automatic stop after four hours; delete stack to release storage
+    ref:
+      - infra/aws/full-model.md
+
+Parameters:
+  VpcId:
+    Type: AWS::EC2::VPC::Id
+    Description: Existing VPC containing the benchmark subnet
+  SubnetId:
+    Type: AWS::EC2::Subnet::Id
+    Description: Existing public subnet with an internet-gateway route for setup downloads
+  InstanceType:
+    Type: String
+    Default: r7g.metal
+    AllowedValues: [m7g.16xlarge, r7g.metal]
+    Description: Use r7g.metal for the optional QEMU/KVM lane or m7g for containers only
+  LatestAmiId:
+    Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>
+    Default: /aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-arm64
+  RootVolumeGiB:
+    Type: Number
+    Default: 400
+    MinValue: 300
+    MaxValue: 1000
+
+Resources:
+  BenchSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Outbound-only access for package and public model downloads; management uses SSM
+        must:
+          - No ingress rules
+    Properties:
+      GroupDescription: No inbound access for benign full-model benchmark
+      VpcId: !Ref VpcId
+      SecurityGroupIngress: []
+      SecurityGroupEgress:
+        - IpProtocol: "-1"
+          CidrIp: 0.0.0.0/0
+      Tags:
+        - Key: Project
+          Value: project-ultron-full-model
+
+  BenchRole:
+    Type: AWS::IAM::Role
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Manage the host through Systems Manager without SSH or static credentials
+        must:
+          - Only Systems Manager managed-instance permissions
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: ec2.amazonaws.com
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore
+
+  BenchInstanceProfile:
+    Type: AWS::IAM::InstanceProfile
+    Properties:
+      Roles: [!Ref BenchRole]
+
+  BenchHost:
+    Type: AWS::EC2::Instance
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Provide 64 vCPUs for the container lane or a 256-GB QEMU/KVM guest on bare metal
+        must:
+          - Required IMDSv2 with one-hop limit; containers receive no AWS credentials
+          - Encrypted root disk removed on termination
+          - Automatic stop after four hours
+    Properties:
+      ImageId: !Ref LatestAmiId
+      InstanceType: !Ref InstanceType
+      IamInstanceProfile: !Ref BenchInstanceProfile
+      MetadataOptions:
+        HttpTokens: required
+        HttpEndpoint: enabled
+        HttpPutResponseHopLimit: 1
+      InstanceInitiatedShutdownBehavior: stop
+      NetworkInterfaces:
+        - DeviceIndex: "0"
+          SubnetId: !Ref SubnetId
+          GroupSet: [!Ref BenchSecurityGroup]
+          AssociatePublicIpAddress: true
+      BlockDeviceMappings:
+        - DeviceName: /dev/xvda
+          Ebs:
+            VolumeSize: !Ref RootVolumeGiB
+            VolumeType: gp3
+            Encrypted: true
+            DeleteOnTermination: true
+      UserData:
+        Fn::Base64: |
+          #!/bin/bash
+          set -euo pipefail
+          systemd-run --unit=project-ultron-full-autostop --on-active=4h /usr/bin/systemctl poweroff
+          dnf install -y docker git
+          systemctl enable --now docker
+      Tags:
+        - Key: Name
+          Value: !Sub ${AWS::StackName}-benign-full-model
+        - Key: Project
+          Value: project-ultron-full-model
+
+Outputs:
+  InstanceId:
+    Description: Connect through Systems Manager Session Manager
+    Value: !Ref BenchHost
+  SecurityGroupId:
+    Description: Outbound-only security group
+    Value: !Ref BenchSecurityGroup

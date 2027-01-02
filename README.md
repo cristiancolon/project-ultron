@@ -14,4 +14,5 @@ Testbench setup:
 
 - [Benign inference pipeline smoke test](bench/README.md)
 - [AWS ARM host setup](infra/aws/README.md)
+- [AWS full-model and optional QEMU testbed](infra/aws/full-model.md)
 - [SmolLM2 four-worker benchmark](bench/llm-benchmark.md)

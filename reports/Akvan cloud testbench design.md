@@ -54,7 +54,7 @@ Published Pi benchmarks or the paper's physical-device timings can provide limit
 
 Passing the first lane would support a reproduction of **container-constrained memory and distributed-inference behavior** for our benign model. Passing the ARM guest lane would add **software compatibility evidence**. Passing the native ARM lane would add **cloud ARM performance and independent-failure evidence**. Without matched physical Pi measurements, none is a validated full-Pi performance emulation. Different model weights and unavailable implementation details also prevent numerical replication of Akvan's 80B-model results.
 
-The next implementation task is a minimal single-process and distributed inference harness with a fixed, benign model and results manifest. Build the container lane first, then add the ARM lanes after the measurement protocol is working.
+The minimal single-process and distributed harness has now passed a [small-model AWS ARM benchmark](Akvan%20AWS%20small-model%20benchmark%20result.md). The [full-model AWS testbed](../infra/aws/full-model.md) is the next infrastructure gate; it includes an optional QEMU lane and a pinned under-100B coding-model matrix. The paper's exact altered checkpoint and distributed runtime remain unavailable.
 
 ## Planning estimate: compute and setup effort
 

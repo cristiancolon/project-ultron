@@ -1,0 +1,65 @@
+{
+  "observed_utc": "2027-01-02",
+  "source": "Hugging Face model metadata and pinned revision file trees",
+  "models": [
+    {
+      "id": "Qwen/Qwen3-Coder-Next",
+      "revision": "a7fbcb5c0e12d62a448eaa0e260346bf5dcc0feb",
+      "total_parameters": 79674391296,
+      "safetensors_weight_bytes": 159358031480,
+      "model_type": "qwen3_next",
+      "layers": 48,
+      "license": "apache-2.0",
+      "role": "public unmodified proxy for the paper's abliterated 80B model"
+    },
+    {
+      "id": "Qwen/Qwen3-Coder-Next-FP8",
+      "revision": "da6e2ed27304dd39abadd9c82ef50e8de67bdd4c",
+      "total_parameters": 79674391296,
+      "safetensors_weight_bytes": 80381394600,
+      "model_type": "qwen3_next",
+      "layers": 48,
+      "license": "apache-2.0",
+      "role": "storage reference only; CPU FP8 runtime support is unverified"
+    },
+    {
+      "id": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+      "revision": "b2cff646eb4bb1d68355c01b18ae02e7cf42d120",
+      "total_parameters": 30532122624,
+      "safetensors_weight_bytes": 61066575656,
+      "model_type": "qwen3_moe",
+      "layers": 48,
+      "license": "apache-2.0",
+      "role": "smaller coding-model comparator"
+    },
+    {
+      "id": "zai-org/GLM-4.7-Flash",
+      "revision": "7dd20894a642a0aa287e9827cb1a1f7f91386b67",
+      "total_parameters": 31221488576,
+      "safetensors_weight_bytes": 62444175504,
+      "model_type": "glm4_moe_lite",
+      "layers": 47,
+      "license": "mit",
+      "role": "different MoE architecture comparator"
+    },
+    {
+      "id": "moonshotai/Kimi-Dev-72B",
+      "revision": "8791d7981945752a51f692d66f2bbfb3573c9722",
+      "total_parameters": 72706203648,
+      "safetensors_weight_bytes": 145412520096,
+      "model_type": "qwen2",
+      "layers": 80,
+      "license": "mit",
+      "role": "large dense coding-model comparator"
+    }
+  ],
+  "alternate_artifacts": [
+    {
+      "id": "Qwen/Qwen3-Coder-Next-GGUF",
+      "revision": "b82fb7382639d97b38fa7672e526c760c2fb358e",
+      "variant": "Q8_0",
+      "gguf_weight_bytes": 84812055968,
+      "role": "possible CPU quantized baseline; runtime compatibility unverified"
+    }
+  ]
+}

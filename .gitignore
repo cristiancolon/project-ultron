@@ -3,3 +3,4 @@ bench/results/
 __pycache__/
 bench/llm.session.Dockerfile
 bench/.venv/
+bench/.venv-full/
